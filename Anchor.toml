@@ -6,7 +6,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-tip_jar = "7n7uxngyUJtQVFvhCVatkHcMV2GfbvN2D1nk7EFcBKMV"
+tip_jar = "7cf6rZq9y6aUYumD5fTSXRbFNQpCBSAhN6T9kFhYPq1R"
 
 [provider]
 cluster = "localnet"
