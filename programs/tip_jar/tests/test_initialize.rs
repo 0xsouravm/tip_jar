@@ -1,9 +1,12 @@
 use {
-    anchor_lang::{solana_program::instruction::Instruction, InstructionData, ToAccountMetas},
+    anchor_lang::{
+        prelude::Pubkey, solana_program::instruction::Instruction, system_program, InstructionData,
+        ToAccountMetas,
+    },
     litesvm::LiteSVM,
+    solana_keypair::Keypair,
     solana_message::{Message, VersionedMessage},
     solana_signer::Signer,
-    solana_keypair::Keypair,
     solana_transaction::versioned::VersionedTransaction,
 };
 
@@ -15,11 +18,19 @@ fn test_initialize() {
     let bytes = include_bytes!("../../../target/deploy/tip_jar.so");
     svm.add_program(program_id, bytes).unwrap();
     svm.airdrop(&payer.pubkey(), 1_000_000_000).unwrap();
-    
+
+    let tip_jar_pda =
+        Pubkey::find_program_address(&[b"tip_jar", payer.pubkey().as_ref()], &program_id).0;
+
     let instruction = Instruction::new_with_bytes(
         program_id,
         &tip_jar::instruction::Initialize {}.data(),
-        tip_jar::accounts::Initialize {}.to_account_metas(None),
+        tip_jar::accounts::Initialize {
+            owner: payer.pubkey(),
+            tip_jar: tip_jar_pda,
+            system_program: system_program::ID,
+        }
+        .to_account_metas(None),
     );
 
     let blockhash = svm.latest_blockhash();
