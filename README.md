@@ -44,5 +44,5 @@ pub struct TipJar {
 
 ```bash
 anchor build
-anchor test
+cargo test # while being in `programs/tip_jar` or: anchor test (requires surfpool)
 ```
