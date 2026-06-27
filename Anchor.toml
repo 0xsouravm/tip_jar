@@ -6,13 +6,13 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-tip_jar = "7n7uxngyUJtQVFvhCVatkHcMV2GfbvN2D1nk7EFcBKMV"
+tip_jar = "9cCWB9RYyS2YCkCywAyj3kYrH1mdcFPVGsFniHhRTYhr"
 
 [provider]
 cluster = "localnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "cargo test"
+test = "cd programs/tip_jar && cargo test"
 
 [hooks]
