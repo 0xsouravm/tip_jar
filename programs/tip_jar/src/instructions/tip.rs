@@ -23,7 +23,7 @@ pub(crate) fn handler(ctx: Context<Tip>, amount: u64) -> Result<()> {
     require!(amount > 0, ErrorCode::ZeroAmount);
 
     let cpi_ctx = CpiContext::new(
-        ctx.accounts.system_program.to_account_info(),
+        ctx.accounts.system_program.to_account_info().key(),
         system_program::Transfer {
             from: ctx.accounts.tipper.to_account_info(),
             to:   ctx.accounts.tip_jar.to_account_info(),
@@ -31,6 +31,7 @@ pub(crate) fn handler(ctx: Context<Tip>, amount: u64) -> Result<()> {
     );
     system_program::transfer(cpi_ctx, amount)?;
 
+    let jar_key = ctx.accounts.tip_jar.key();
     let jar = &mut ctx.accounts.tip_jar;
     jar.total_tips = jar
         .total_tips
@@ -41,7 +42,7 @@ pub(crate) fn handler(ctx: Context<Tip>, amount: u64) -> Result<()> {
         "Tip received: {} lamports. New total_tips: {}. Jar: {}.",
         amount,
         jar.total_tips,
-        ctx.accounts.tip_jar.key()
+        jar_key,
     );
 
     Ok(())

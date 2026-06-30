@@ -23,7 +23,7 @@ pub struct Withdraw<'info> {
 pub(crate) fn handler(ctx: Context<Withdraw>, amount: u64) -> Result<()> {
     require!(amount > 0, ErrorCode::ZeroAmount);
 
-    et minimum_balance = Rent::get()?.minimum_balance(TipJar::SPACE);
+    let minimum_balance = Rent::get()?.minimum_balance(TipJar::SPACE);
     let withdrawable = ctx
         .accounts
         .tip_jar
@@ -45,7 +45,7 @@ pub(crate) fn handler(ctx: Context<Withdraw>, amount: u64) -> Result<()> {
     ];
 
     let cpi_ctx = CpiContext::new_with_signer(
-        ctx.accounts.system_program.to_account_info(),
+        ctx.accounts.system_program.to_account_info().key(),
         system_program::Transfer {
             from: ctx.accounts.tip_jar.to_account_info(),
             to:   ctx.accounts.owner.to_account_info(),

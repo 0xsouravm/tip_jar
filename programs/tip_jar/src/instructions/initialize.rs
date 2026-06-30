@@ -28,10 +28,13 @@ pub(crate) fn handler(ctx: Context<Initialize>) -> Result<()> {
 
     jar.bump = ctx.bumps.tip_jar;
 
+    let jar_key = ctx.accounts.tip_jar.key();
+    let jar = &mut ctx.accounts.tip_jar;
+
     msg!(
         "TipJar initialized. Owner: {}. PDA: {}.",
         jar.owner,
-        ctx.accounts.tip_jar.key()
+        jar_key,
     );
 
     Ok(())

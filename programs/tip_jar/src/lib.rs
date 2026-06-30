@@ -10,7 +10,7 @@ pub use error::*;
 pub use instructions::*;
 pub use state::*;
 
-declare_id!("7n7uxngyUJtQVFvhCVatkHcMV2GfbvN2D1nk7EFcBKMV");
+declare_id!("7MSsLX5qr3vB1EHimk67A8ZXPBMyqDTiKnjXMNDWtAoS");
 
 #[program]
 pub mod tip_jar {
